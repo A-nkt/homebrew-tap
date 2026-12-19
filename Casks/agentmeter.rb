@@ -11,15 +11,16 @@ cask "agentmeter" do
   desc "Menu bar meter for Claude Code, Codex and other coding-agent usage limits"
   homepage "https://a-nkt.github.io/agentmeter/"
 
-  depends_on macos: ">= :ventura"
+  depends_on macos: :ventura
 
   app "AgentMeter.app"
   binary "#{appdir}/AgentMeter.app/Contents/MacOS/AgentMeter", target: "agentmeter"
 
   # Developer ID 署名が無いので、brew が付けた隔離の印を外す（外さないと「開けません」と止められる）。
   # 中身は上の sha256 で確かめたものだけ。
-  postflight do
-    system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{appdir}/AgentMeter.app"], must_succeed: false
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{appdir}/AgentMeter.app"],
+                          must_succeed: false, writable_paths: ["#{appdir}/AgentMeter.app"]
   end
 
   uninstall quit:       "local.agentmeter",
