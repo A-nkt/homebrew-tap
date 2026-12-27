@@ -3,8 +3,8 @@
 #   brew install --cask A-nkt/tap/agentmeter
 # で入れられる。公式の homebrew/cask は Developer ID 署名の無いアプリを受け付けないので、自前の tap にだけ置く。
 cask "agentmeter" do
-  version "1.1.2"
-  sha256 "295b1e33386f5d6bfdb2540b231a32fc1c4d4d927e6c6bf58465fbf91fb098e7"
+  version "1.1.3"
+  sha256 "e74be3172713d670faafbed471e17922acc6d233da0d221a27b1f70bb3b7371e"
 
   url "https://github.com/A-nkt/agentmeter/releases/download/v#{version}/AgentMeter-#{version}.zip"
   name "AgentMeter"
